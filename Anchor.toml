@@ -1,0 +1,23 @@
+skip_local_validator = true
+
+[toolchain]
+anchor_version = "1.1.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+purser = "6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP"
+
+[programs.devnet]
+purser = "6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]
