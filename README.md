@@ -4,7 +4,9 @@
 
 I built Purser for the Long Tail hackathon by CoinGecko API and Superteam, AI Agents track. All code in this repository was written from 1 December 2026 onward.
 
-> Status: step 2 of 4. The onchain program is live on devnet and the agent runs end to end against it. The dashboard, screenshots and the demo video follow.
+**Live dashboard: [purser.kutluhaneth.com](https://purser.kutluhaneth.com)**
+
+> Status: step 3 of 4. The onchain program is live on devnet, the agent runs end to end against it and the dashboard reads every receipt straight from chain. The demo video follows.
 
 ## The problem
 
@@ -82,6 +84,25 @@ Jupiter and real liquidity do not exist on localnet or devnet, so swaps go throu
 
 The test mints mirror real tokens. Test USDC is priced by CoinGecko data for mainnet USDC, test JUP by mainnet JUP, and the fresh token by a pool picked live from CoinGecko's newest Solana pools.
 
+## The dashboard
+
+The dashboard in [`web/`](web) is a Next.js app deployed at [purser.kutluhaneth.com](https://purser.kutluhaneth.com). It reads the vault and its receipts live from Solana devnet and is available in English, Turkish, Russian, Chinese, Arabic, French, Spanish and Azerbaijani.
+
+| Page | What it shows |
+| --- | --- |
+| [`/`](https://purser.kutluhaneth.com) | What Purser is, live numbers from the demo vault and answers to where the money waits, who controls it, what the agent may do and what happens on a deny or an auto pause |
+| [`/receipts`](https://purser.kutluhaneth.com/receipts) | Every receipt of a vault as a ticket with its decision, reason, prices, gap, liquidity and fill result. **Check the evidence** downloads the saved CoinGecko responses, hashes them in the browser and compares the result with the hash stored on chain |
+| [`/vault`](https://purser.kutluhaneth.com/vault) | The owner console. Connect Phantom, Solflare or Backpack to create a vault, sign a new policy, register, rotate or revoke the agent, pause and resume, open token accounts and withdraw. Without a wallet the demo vault opens in read only mode |
+| [`/how`](https://purser.kutluhaneth.com/how) | How a request moves from the agent through CoinGecko data to the program, and which endpoints feed which check |
+
+The server only builds unsigned transactions from the program IDL. Your wallet signs them in the browser, so the site never holds a key. The dashboard needs no CoinGecko key either, because it shows the prices that were already written into each receipt.
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
 ## How CoinGecko API is used
 
 The agent calls the CoinGecko Pro API with the key in the `x-cg-pro-api-key` header. The key is read from `.env` and never logged or stored. Every call below is real and is used in each decision:
@@ -137,14 +158,28 @@ Devnet now only accepts programs compiled to SBPF v3. Builds from Solana CLI 3.x
 
 ## Screenshots
 
-Coming with the dashboard.
+The home page with live numbers from the demo vault:
+
+![Purser home page](docs/screenshots/home.png)
+
+Receipts read from devnet, with the CoinGecko evidence of one receipt checked in the browser:
+
+![Purser receipts](docs/screenshots/receipts.png)
+
+The owner console with a connected wallet, the vault state and the signed policy:
+
+![Purser owner console](docs/screenshots/vault.png)
+
+How it works:
+
+![How Purser works](docs/screenshots/how.png)
 
 ## Roadmap
 
 1. Onchain vault program and tests. Done, live on devnet.
 2. TypeScript agent that reads CoinGecko data, builds snapshots and calls the vault. Done.
-3. Next.js dashboard for the owner to sign policies and browse receipts.
-4. Screenshots and a three minute demo video.
+3. Next.js dashboard for the owner to sign policies and browse receipts. Done, live at [purser.kutluhaneth.com](https://purser.kutluhaneth.com).
+4. A three minute demo video.
 
 ## License
 
