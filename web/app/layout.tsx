@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Manrope, JetBrains_Mono } from "next/font/google";
+import { Roboto_Slab, Open_Sans, Courier_Prime } from "next/font/google";
 import { I18nProvider } from "@/components/I18n";
 import { Header } from "@/components/Header";
+import { Sidebar } from "@/components/Sidebar";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--f-display", weight: ["500", "700", "800"] });
-const body = Manrope({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--f-body" });
-const mono = JetBrains_Mono({ subsets: ["latin", "cyrillic"], variable: "--f-mono" });
+const slab = Roboto_Slab({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--f-slab", weight: ["300", "400", "700"] });
+const sans = Open_Sans({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--f-sans" });
+const mono = Courier_Prime({ subsets: ["latin", "latin-ext"], variable: "--f-mono", weight: ["400", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://purser.kutluhaneth.com"),
-  title: "Purser, the spending vault your AI agent cannot outrun",
+  title: "Purser, the ship's purser for AI agents on Solana",
   description:
     "An owner signed spending vault for AI agents on Solana. Live CoinGecko data checks every request and every decision is written onchain as a receipt.",
   icons: { icon: "/icon.svg" },
@@ -20,13 +21,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${slab.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <I18nProvider>
-          <div className="sea" aria-hidden="true" />
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <div id="wrapper">
+            <Sidebar />
+            <div id="main">
+              <div className="inner">
+                <Header />
+                <main>{children}</main>
+                <Footer />
+              </div>
+            </div>
+          </div>
         </I18nProvider>
       </body>
     </html>

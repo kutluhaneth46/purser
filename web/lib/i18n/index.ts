@@ -1,4 +1,5 @@
-import en, { type Dict } from "./en";
+import en, { type Dict as Base } from "./en";
+import { OVER, type Ed } from "./ed";
 import tr from "./tr";
 import ru from "./ru";
 import zh from "./zh";
@@ -20,5 +21,17 @@ export const NATIVE: Record<Lang, string> = {
   az: "Azərbaycanca",
 };
 export const HTML_LANG: Record<Lang, string> = { en: "en", tr: "tr", ru: "ru", zh: "zh-CN", ar: "ar", fr: "fr", es: "es", az: "az" };
-export const DICTS: Record<Lang, Dict> = { en, tr, ru, zh, ar, fr, es, az };
-export type { Dict };
+export type Dict = Base & { ed: Ed };
+const BASE: Record<Lang, Base> = { en, tr, ru, zh, ar, fr, es, az };
+const merge = (b: Base, l: Lang): Dict => {
+  const o = OVER[l];
+  return {
+    ...b,
+    nav: { ...b.nav, ...o.nav },
+    home: { ...b.home, ...o.home },
+    receipts: { ...b.receipts, ...o.receipts },
+    console: { ...b.console, ...o.console },
+    ed: o.ed,
+  };
+};
+export const DICTS = Object.fromEntries(LANGS.map((l) => [l, merge(BASE[l], l)])) as Record<Lang, Dict>;

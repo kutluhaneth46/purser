@@ -55,10 +55,11 @@ export function ReceiptsView() {
   const errText = err === "not_found" ? t.receipts.notFound : err === "bad_address" ? t.receipts.badAddress : t.receipts.rpcError;
 
   return (
-    <div className="wrap page">
+    <div className="page">
       <section className="page-head">
-        <span className="eyebrow">{t.nav.receipts}</span>
-        <h1>{t.receipts.title}</h1>
+        <header className="major">
+          <h1>{t.receipts.title}</h1>
+        </header>
         <p className="lead">{t.receipts.lead}</p>
         <form
           className="addr-form"
@@ -71,11 +72,11 @@ export function ReceiptsView() {
             {t.receipts.vaultLabel}
           </label>
           <input id="vault-addr" className="mono" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.receipts.vaultLabel} spellCheck={false} />
-          <button className="btn primary" type="submit">
+          <button className="button primary" type="submit">
             {t.receipts.load}
           </button>
           {address !== DEMO_VAULT ? (
-            <button className="btn ghost" type="button" onClick={() => submit(DEMO_VAULT)}>
+            <button className="button" type="button" onClick={() => submit(DEMO_VAULT)}>
               {t.receipts.demo}
             </button>
           ) : null}
@@ -104,7 +105,7 @@ export function ReceiptsView() {
           </div>
           <Attribution />
           {shown.length === 0 ? <p className="dim">{t.receipts.empty}</p> : null}
-          <div className="tickets">
+          <div className="log">
             {shown.map((r) => (
               <ReceiptCard key={r.address} r={r} maxFill={data.vault.policy.maxFillDriftBps} />
             ))}

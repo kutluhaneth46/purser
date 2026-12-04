@@ -133,12 +133,14 @@ export function ConsoleView() {
   };
 
   return (
-    <div className="wrap page">
+    <div className="page">
       <section className="page-head">
-        <span className="eyebrow">{t.nav.vault}</span>
-        <h1>{t.console.title}</h1>
+        <p className="kicker">{t.nav.vault}</p>
+        <header className="major">
+          <h1>{t.console.title}</h1>
+        </header>
         <p className="lead">{t.console.lead}</p>
-        <p className="devnet-note">⚠ {t.console.devnet}</p>
+        <p className="devnet-note">{t.console.devnet}</p>
       </section>
 
       <div className="panel wallet-bar">
@@ -158,12 +160,12 @@ export function ConsoleView() {
             {w.ready && w.wallets.length === 0 ? <p className="dim small">{t.console.noWallet}</p> : null}
             <div className="wallet-list">
               {(w.wallets.length ? w.wallets.map((x) => ({ name: x.name, icon: x.icon, ok: true })) : [
-                { name: "Phantom", icon: "👻", ok: false },
-                { name: "Solflare", icon: "🔆", ok: false },
-                { name: "Backpack", icon: "🎒", ok: false },
+                { name: "Phantom", icon: "", ok: false },
+                { name: "Solflare", icon: "", ok: false },
+                { name: "Backpack", icon: "", ok: false },
               ]).map((x) => (
                 <button key={x.name} className="btn wallet" disabled={!x.ok} onClick={() => w.connect(x.name).catch(() => setStatus({ kind: "failed" }))}>
-                  <span aria-hidden="true">{x.icon}</span> {x.name}
+                  <span className="w-mono" aria-hidden="true">{x.name[0]}</span> {x.name}
                 </button>
               ))}
             </div>

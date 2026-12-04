@@ -5,6 +5,7 @@ import { bps, duration, units, usd, usdWhole, when } from "@/lib/format";
 import { DEFAULT_KEY, type Receipt, type Vault } from "@/lib/types";
 import { HTML_LANG } from "@/lib/i18n";
 import { useI18n } from "./I18n";
+import { Flag } from "./Flags";
 
 export const Addr = ({ a, n = 4 }: { a: string; n?: number }) => (
   <a className="mono addr" href={explorer("address", a)} target="_blank" rel="noreferrer" title={a}>
@@ -147,6 +148,14 @@ function Evidence({ hash, title }: { hash: string; title: string }) {
   );
 }
 
+export function DecisionFlag({ r, w = 36, maxFill }: { r: Receipt; w?: number; maxFill?: number }) {
+  const { t } = useI18n();
+  const stop = r.fillStatus === "recorded" && maxFill !== undefined && Number(r.fillDriftBps) > maxFill;
+  const l = stop ? "L" : r.decision === "allowed" ? "C" : "N";
+  const title = stop ? t.ed.flagL : r.decision === "allowed" ? t.ed.flagC : t.ed.flagN;
+  return <Flag l={l} w={w} title={title} />;
+}
+
 export function ReceiptCard({ r, maxFill }: { r: Receipt; maxFill: number }) {
   const { t, lang } = useI18n();
   const allowed = r.decision === "allowed";
@@ -155,55 +164,77 @@ export function ReceiptCard({ r, maxFill }: { r: Receipt; maxFill: number }) {
   const reason = (t.reason as Record<string, string>)[r.decision] ?? "";
   const poolAge = Number(r.observedAt) - Number(r.poolCreatedAt);
   const zero = /^0+$/;
+  const stop = r.fillStatus === "recorded" && Number(r.fillDriftBps) > maxFill;
   return (
-    <article className={`ticket ${allowed ? "allow" : "deny"}`}>
-      <header className="t-head">
-        <span className="t-no mono">#{r.index}</span>
-        <span className="t-dec">{label}</span>
-        <a className="t-link small" href={explorer("address", r.address)} target="_blank" rel="noreferrer">
-          {t.receipts.viewOnExplorer} ↗
-        </a>
-      </header>
-      <p className="t-reason">{reason}</p>
-      <div className="t-amount">
-        <b className="mono">
-          {units(r.amount, dec)} {tokenLabel(r.mint)}
-        </b>
-        <span className="mono dim">≈ {usd(r.usdValue, 4)}</span>
+    <article className={`entry ${allowed ? "yes" : "no"} ${stop ? "stop" : ""}`}>
+      <div className="e-margin">
+        <DecisionFlag r={r} w={54} maxFill={maxFill} />
+        <span className="e-no mono">
+          {t.ed.entry} № {r.index}
+        </span>
+        <span className="e-when small">{when(r.observedAt, HTML_LANG[lang])}</span>
       </div>
-      <dl className="t-grid">
-        <dt>{t.field.price}</dt>
-        <dd className="mono">{usd(r.priceUsd, 6)}</dd>
-        <dt>{t.field.quote}</dt>
-        <dd className="mono">{usd(r.quotePriceUsd, 6)}</dd>
-        <dt>{t.field.gap}</dt>
-        <dd className="mono">{bps(r.deviationBps)}</dd>
-        <dt>{t.field.liquidity}</dt>
-        <dd className="mono">{usdWhole(r.liquidityUsd)}</dd>
-        <dt>{t.field.poolAge}</dt>
-        <dd className="mono">{poolAge > 0 ? duration(poolAge, t.units) : "n/a"}</dd>
-        <dt>{t.field.policy}</dt>
-        <dd className="mono">v{r.policyVersion}</dd>
-        <dt>{t.field.observed}</dt>
-        <dd>{when(r.observedAt, HTML_LANG[lang])}</dd>
-        <dt>{t.field.destination}</dt>
-        <dd>
-          <Addr a={r.destination} />
-        </dd>
-      </dl>
-      {r.fillStatus !== "notTracked" ? (
-        <div className={`fill ${Number(r.fillDriftBps) > maxFill ? "hot" : ""}`}>
-          <b>{t.field.fill}</b> <span>{t.fill[r.fillStatus]}</span>
-          {r.fillStatus === "recorded" ? (
-            <span className="mono">
-              {" "}
-              · {t.field.received} {units(r.fillReceived, 6)} · {t.field.fillValue} {usd(r.fillOutUsd, 4)} · {t.field.fillDrift} {bps(r.fillDriftBps)}
-            </span>
-          ) : null}
-        </div>
-      ) : null}
-      <Evidence hash={r.sourceHash} title={t.evidence.title} />
-      {r.fillStatus === "recorded" && !zero.test(r.fillSourceHash) ? <Evidence hash={r.fillSourceHash} title={t.evidence.fillEvidence} /> : null}
+      <div className="e-body">
+        <header className="e-head">
+          <h3>{label}</h3>
+          <a className="small" href={explorer("address", r.address)} target="_blank" rel="noreferrer">
+            {t.receipts.viewOnExplorer} ↗
+          </a>
+        </header>
+        <p className="e-reason">{reason}</p>
+        <p className="e-amount">
+          <b className="mono">
+            {units(r.amount, dec)} {tokenLabel(r.mint)}
+          </b>
+          <span className="mono dim">≈ {usd(r.usdValue, 4)}</span>
+        </p>
+        <h4 className="e-figs-title">{t.ed.figures}</h4>
+        <dl className="e-figs">
+          <div>
+            <dt>{t.field.price}</dt>
+            <dd className="mono">{usd(r.priceUsd, 6)}</dd>
+          </div>
+          <div>
+            <dt>{t.field.quote}</dt>
+            <dd className="mono">{usd(r.quotePriceUsd, 6)}</dd>
+          </div>
+          <div>
+            <dt>{t.field.gap}</dt>
+            <dd className="mono">{bps(r.deviationBps)}</dd>
+          </div>
+          <div>
+            <dt>{t.field.liquidity}</dt>
+            <dd className="mono">{usdWhole(r.liquidityUsd)}</dd>
+          </div>
+          <div>
+            <dt>{t.field.poolAge}</dt>
+            <dd className="mono">{poolAge > 0 ? duration(poolAge, t.units) : "n/a"}</dd>
+          </div>
+          <div>
+            <dt>{t.field.policy}</dt>
+            <dd className="mono">v{r.policyVersion}</dd>
+          </div>
+          <div>
+            <dt>{t.field.destination}</dt>
+            <dd>
+              <Addr a={r.destination} />
+            </dd>
+          </div>
+        </dl>
+        {r.fillStatus !== "notTracked" ? (
+          <div className={`fill ${stop ? "hot" : ""}`}>
+            <b>{t.field.fill}</b> <span>{t.fill[r.fillStatus]}</span>
+            {r.fillStatus === "recorded" ? (
+              <span className="mono">
+                {" "}
+                · {t.field.received} {units(r.fillReceived, 6)} · {t.field.fillValue} {usd(r.fillOutUsd, 4)} · {t.field.fillDrift} {bps(r.fillDriftBps)}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+        <Evidence hash={r.sourceHash} title={t.evidence.title} />
+        {r.fillStatus === "recorded" && !zero.test(r.fillSourceHash) ? <Evidence hash={r.fillSourceHash} title={t.evidence.fillEvidence} /> : null}
+      </div>
     </article>
   );
 }

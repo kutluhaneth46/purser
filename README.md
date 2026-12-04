@@ -95,6 +95,8 @@ The dashboard in [`web/`](web) is a Next.js app deployed at [purser.kutluhaneth.
 | [`/vault`](https://purser.kutluhaneth.com/vault) | The owner console. Connect Phantom, Solflare or Backpack to create a vault, sign a new policy, register, rotate or revoke the agent, pause and resume, open token accounts and withdraw. Without a wallet the demo vault opens in read only mode |
 | [`/how`](https://purser.kutluhaneth.com/how) | How a request moves from the agent through CoinGecko data to the program, and which endpoints feed which check |
 
+The design follows the idea behind the name. A purser keeps a ship's accounts, so the dashboard reads like a ship's book: receipts are log entries, each one flying a real flag from the International Code of Signals (Charlie for yes, November for no, Lima for an automatic stop), and the word PURSER hangs on the front page in signal flags. The layout is adapted from Editorial by HTML5 UP under CC BY 3.0, see [`web/CREDITS.md`](web/CREDITS.md).
+
 The server only builds unsigned transactions from the program IDL. Your wallet signs them in the browser, so the site never holds a key. The dashboard needs no CoinGecko key either, because it shows the prices that were already written into each receipt.
 
 ```bash
@@ -162,11 +164,11 @@ The home page with live numbers from the demo vault:
 
 ![Purser home page](docs/screenshots/home.png)
 
-Receipts read from devnet, with the CoinGecko evidence of one receipt checked in the browser:
+Log entries read from devnet, with the CoinGecko evidence of one entry checked in the browser:
 
 ![Purser receipts](docs/screenshots/receipts.png)
 
-The owner console with a connected wallet, the vault state and the signed policy:
+The strongroom, the owner console with a connected wallet, the vault state and the signed policy:
 
 ![Purser owner console](docs/screenshots/vault.png)
 
@@ -183,4 +185,4 @@ How it works:
 
 ## License
 
-MIT
+MIT for my code. The dashboard layout is adapted from Editorial by HTML5 UP and stays under CC BY 3.0.

@@ -2,6 +2,7 @@
 import { PROGRAM_ID, REPO, explorer } from "@/lib/config";
 import { useI18n } from "@/components/I18n";
 import { Attribution } from "@/components/Attribution";
+import { Pennant } from "@/components/Flags";
 
 const PATHS = [
   "/onchain/simple/networks/solana/token_price/{addresses}",
@@ -14,56 +15,73 @@ const PATHS = [
 export function HowView() {
   const { t } = useI18n();
   return (
-    <div className="wrap page">
+    <div className="page">
       <section className="page-head">
-        <span className="eyebrow">{t.nav.how}</span>
-        <h1>{t.how.title}</h1>
+        <p className="kicker">{t.nav.how}</p>
+        <header className="major">
+          <h1>{t.how.title}</h1>
+        </header>
         <p className="lead">{t.how.lead}</p>
       </section>
-      <ol className="steps">
-        {t.how.steps.map((s, i) => (
-          <li key={s.t} className="step">
-            <span className="s-no">{String(i + 1).padStart(2, "0")}</span>
-            <div>
-              <h3>{s.t}</h3>
-              <p>{s.b}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
 
-      <section className="block">
-        <h2 className="sec">{t.how.cgTitle}</h2>
-        <p className="lead small-lead">{t.how.cgLead}</p>
-        <div className="endpoints">
-          {t.how.endpoints.map((e, i) => (
-            <div key={PATHS[i]} className="ep">
-              <h3>{e.e}</h3>
-              <code>{PATHS[i]}</code>
-              <p>{e.b}</p>
-            </div>
+      <section className="sect">
+        <div className="features">
+          {t.how.steps.map((s, i) => (
+            <article key={s.t}>
+              <span className="icon">
+                <Pennant n={i + 1} w={64} />
+              </span>
+              <div className="content">
+                <h3>{s.t}</h3>
+                <p>{s.b}</p>
+              </div>
+            </article>
           ))}
         </div>
-        <p className="note">{t.how.poolNote}</p>
+      </section>
+
+      <section className="sect">
+        <header className="major">
+          <h2>{t.how.cgTitle}</h2>
+        </header>
+        <p>{t.how.cgLead}</p>
+        <div className="table-wrapper">
+          <table className="alt ep-table">
+            <tbody>
+              {t.how.endpoints.map((e, i) => (
+                <tr key={PATHS[i]}>
+                  <td>
+                    <b>{e.e}</b>
+                    <code>{PATHS[i]}</code>
+                  </td>
+                  <td>{e.b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <blockquote>{t.how.poolNote}</blockquote>
         <Attribution />
       </section>
 
-      <section className="block two">
-        <div className="panel">
-          <h2 className="sec">{t.how.solTitle}</h2>
+      <section className="sect split">
+        <div>
+          <header className="major">
+            <h2>{t.how.solTitle}</h2>
+          </header>
           <ul className="ticks">
             {t.how.sol.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
-          <a className="mono addr" href={explorer("address", PROGRAM_ID)} target="_blank" rel="noreferrer">
+          <a className="mono addr break" href={explorer("address", PROGRAM_ID)} target="_blank" rel="noreferrer">
             {PROGRAM_ID}
           </a>
         </div>
-        <div className="panel honest">
-          <h2 className="sec">{t.how.honestTitle}</h2>
+        <div className="box honest">
+          <h3>{t.how.honestTitle}</h3>
           <p>{t.how.honest}</p>
-          <a className="btn ghost" href={REPO} target="_blank" rel="noreferrer">
+          <a className="button" href={REPO} target="_blank" rel="noreferrer">
             {t.how.repo} ↗
           </a>
         </div>

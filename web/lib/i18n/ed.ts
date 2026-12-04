@@ -1,0 +1,298 @@
+// Copy for the logbook layout. Each language overrides a few base strings and adds the "ed" group.
+export interface Ed {
+  flagsTitle: string;
+  flagsLead: string;
+  flagC: string;
+  flagN: string;
+  flagL: string;
+  contents: string;
+  entry: string;
+  figures: string;
+  homeMenu: string;
+  demoBox: string;
+  demoBoxBody: string;
+  template: string;
+  hoistCaption: string;
+}
+export interface Over {
+  nav: { receipts: string };
+  home: { eyebrow: string; title: string; accent: string; lead: string; cta1: string; cta2: string; liveTitle: string; answersTitle: string; flowTitle: string };
+  receipts: { title: string; lead: string };
+  console: { title: string };
+  ed: Ed;
+}
+
+export const OVER: Record<string, Over> = {
+  en: {
+    nav: { receipts: "Receipts log" },
+    home: {
+      eyebrow: "A ship's purser for AI agents on Solana",
+      title: "Your agent may spend.",
+      accent: "Purser decides how much and writes it all down.",
+      lead: "On a ship, the purser keeps the cash box and the accounts. Purser does the same job for an AI agent on Solana. Your tokens stay in a vault program, the agent can only ask, and every answer goes into an onchain log together with the CoinGecko prices it was based on.",
+      cta1: "Open the receipts log",
+      cta2: "Go to the strongroom",
+      liveTitle: "Today's page of the demo log",
+      answersTitle: "Five questions to ask before you give an agent money",
+      flowTitle: "What happens to one request",
+    },
+    receipts: {
+      title: "The receipts log",
+      lead: "Every time the agent asks to spend, the vault makes an entry on Solana devnet, whether it says yes or no. These entries are read from the chain the moment you open this page.",
+    },
+    console: { title: "The strongroom" },
+    ed: {
+      flagsTitle: "Reading the flags",
+      flagsLead: "Each log entry flies a real flag from the International Code of Signals.",
+      flagC: "Charlie means yes. Every check passed and the tokens moved.",
+      flagN: "November means no. Nothing moved and the reason is on record.",
+      flagL: "Lima means stop. A bad fill paused the agent until the owner resumes it.",
+      contents: "Contents",
+      entry: "Entry",
+      figures: "Figures at the moment of decision",
+      homeMenu: "Front page",
+      demoBox: "Demo vault on devnet",
+      demoBoxBody: "Seven real entries made by the agent on Solana devnet with live CoinGecko prices.",
+      template: "Layout adapted from Editorial by HTML5 UP",
+      hoistCaption: "PURSER, spelled in signal flags.",
+    },
+  },
+  tr: {
+    nav: { receipts: "Makbuz defteri" },
+    home: {
+      eyebrow: "Solana'da yapay zekâ ajanları için bir gemi kâtibi",
+      title: "Ajanın harcama yapabilir.",
+      accent: "Ne kadarına Purser karar verir ve hepsini deftere yazar.",
+      lead: "Gemide kasayı ve hesapları kâtip tutar. Purser aynı işi Solana'daki bir yapay zekâ ajanı için yapar. Tokenların bir kasa programında durur, ajan yalnızca izin isteyebilir ve her cevap, dayandığı CoinGecko fiyatlarıyla birlikte zincir üstündeki deftere yazılır.",
+      cta1: "Makbuz defterini aç",
+      cta2: "Kasa odasına git",
+      liveTitle: "Demo defterinin bugünkü sayfası",
+      answersTitle: "Bir ajana para vermeden önce sorman gereken beş soru",
+      flowTitle: "Tek bir isteğin başına gelenler",
+    },
+    receipts: {
+      title: "Makbuz defteri",
+      lead: "Ajan her harcama istediğinde kasa, evet de dese hayır da dese Solana devnet'e bir kayıt düşer. Bu kayıtlar sayfayı açtığın anda zincirden okunur.",
+    },
+    console: { title: "Kasa odası" },
+    ed: {
+      flagsTitle: "Bayrakları okumak",
+      flagsLead: "Defterdeki her kayıt, Uluslararası İşaret Kodu'ndan gerçek bir bayrak taşır.",
+      flagC: "Charlie, evet demek. Tüm kontroller geçti ve tokenlar gönderildi.",
+      flagN: "November, hayır demek. Hiçbir şey gönderilmedi ve nedeni kayıtta.",
+      flagL: "Lima, dur demek. Kötü bir takas ajanı durdurdu, sahibi devam ettirene kadar bekler.",
+      contents: "İçindekiler",
+      entry: "Kayıt",
+      figures: "Karar anındaki rakamlar",
+      homeMenu: "Ön sayfa",
+      demoBox: "Devnet'teki demo kasa",
+      demoBoxBody: "Ajanın Solana devnet'te canlı CoinGecko fiyatlarıyla yaptığı yedi gerçek kayıt.",
+      template: "Düzen, HTML5 UP'ın Editorial şablonundan uyarlandı",
+      hoistCaption: "İşaret bayraklarıyla yazılmış PURSER.",
+    },
+  },
+  ru: {
+    nav: { receipts: "Журнал квитанций" },
+    home: {
+      eyebrow: "Судовой казначей для агентов ИИ на Solana",
+      title: "Ваш агент может тратить.",
+      accent: "Сколько именно, решает Purser, и он всё записывает.",
+      lead: "На корабле казначей хранит кассу и ведёт счета. Purser делает ту же работу для агента ИИ на Solana. Ваши токены лежат в программе хранилища, агент может только просить, а каждый ответ попадает в ончейн журнал вместе с ценами CoinGecko, на которых он основан.",
+      cta1: "Открыть журнал квитанций",
+      cta2: "Открыть сейфовую комнату",
+      liveTitle: "Сегодняшняя страница демонстрационного журнала",
+      answersTitle: "Пять вопросов, которые стоит задать, прежде чем доверить агенту деньги",
+      flowTitle: "Что происходит с одним запросом",
+    },
+    receipts: {
+      title: "Журнал квитанций",
+      lead: "Каждый раз, когда агент просит потратить средства, хранилище делает запись в Solana devnet, говорит ли оно да или нет. Записи читаются из блокчейна в момент, когда вы открываете страницу.",
+    },
+    console: { title: "Сейфовая комната" },
+    ed: {
+      flagsTitle: "Как читать флаги",
+      flagsLead: "Каждая запись в журнале несёт настоящий флаг Международного свода сигналов.",
+      flagC: "Charlie означает да. Все проверки пройдены, токены отправлены.",
+      flagN: "November означает нет. Ничего не отправлено, причина записана.",
+      flagL: "Lima означает стоп. Плохое исполнение остановило агента, пока владелец его не возобновит.",
+      contents: "Содержание",
+      entry: "Запись",
+      figures: "Цифры в момент решения",
+      homeMenu: "Главная",
+      demoBox: "Демонстрационное хранилище в devnet",
+      demoBoxBody: "Семь настоящих записей, сделанных агентом в Solana devnet по живым ценам CoinGecko.",
+      template: "Макет основан на шаблоне Editorial от HTML5 UP",
+      hoistCaption: "Слово PURSER, набранное сигнальными флагами.",
+    },
+  },
+  zh: {
+    nav: { receipts: "收据日志" },
+    home: {
+      eyebrow: "Solana 上 AI 代理的船上事务长",
+      title: "你的代理可以花钱。",
+      accent: "花多少由 Purser 决定，并一笔一笔记下来。",
+      lead: "在船上，事务长掌管钱箱和账目。Purser 为 Solana 上的 AI 代理做同样的事。你的代币留在金库程序里，代理只能提出请求，每一个答复都会连同所依据的 CoinGecko 价格写入链上日志。",
+      cta1: "打开收据日志",
+      cta2: "进入金库室",
+      liveTitle: "演示日志的今日一页",
+      answersTitle: "把钱交给代理之前要问的五个问题",
+      flowTitle: "一次请求的经过",
+    },
+    receipts: {
+      title: "收据日志",
+      lead: "代理每次请求花费，无论金库同意还是拒绝，都会在 Solana devnet 上留下一条记录。这些记录在你打开页面的那一刻从链上读取。",
+    },
+    console: { title: "金库室" },
+    ed: {
+      flagsTitle: "如何读旗",
+      flagsLead: "日志中的每条记录都挂着一面《国际信号规则》中的真实信号旗。",
+      flagC: "Charlie 表示是。所有检查通过，代币已转出。",
+      flagN: "November 表示否。没有资金移动，原因已记录在案。",
+      flagL: "Lima 表示停。一次糟糕的成交让代理暂停，直到所有者恢复它。",
+      contents: "目录",
+      entry: "记录",
+      figures: "决策时的数据",
+      homeMenu: "首页",
+      demoBox: "部署在 devnet 上的演示金库",
+      demoBoxBody: "代理在 Solana devnet 上按实时 CoinGecko 价格写下的七条真实记录。",
+      template: "版式改编自 HTML5 UP 的 Editorial 模板",
+      hoistCaption: "用信号旗拼出的 PURSER。",
+    },
+  },
+  ar: {
+    nav: { receipts: "سجل الإيصالات" },
+    home: {
+      eyebrow: "أمين صندوق السفينة لوكلاء الذكاء الاصطناعي على Solana",
+      title: "وكيلك يستطيع أن ينفق.",
+      accent: "وPurser يقرر كم، ويدوّن كل شيء.",
+      lead: "على السفينة يحفظ أمين الصندوق خزينة المال ويمسك الحسابات. يقوم Purser بالعمل نفسه لوكيل ذكاء اصطناعي على Solana. تبقى رموزك في برنامج خزنة، ولا يملك الوكيل إلا أن يطلب، وكل رد يُكتب في سجل على السلسلة مع أسعار CoinGecko التي بُني عليها.",
+      cta1: "افتح سجل الإيصالات",
+      cta2: "ادخل غرفة الخزنة",
+      liveTitle: "صفحة اليوم من السجل التجريبي",
+      answersTitle: "خمسة أسئلة تطرحها قبل أن تعطي وكيلًا مالًا",
+      flowTitle: "ما الذي يحدث لطلب واحد",
+    },
+    receipts: {
+      title: "سجل الإيصالات",
+      lead: "في كل مرة يطلب فيها الوكيل الإنفاق تسجّل الخزنة قيدًا على Solana devnet، سواء وافقت أو رفضت. تُقرأ هذه القيود من السلسلة لحظة فتحك للصفحة.",
+    },
+    console: { title: "غرفة الخزنة" },
+    ed: {
+      flagsTitle: "كيف تقرأ الأعلام",
+      flagsLead: "يرفع كل قيد في السجل علمًا حقيقيًا من المدونة الدولية للإشارات.",
+      flagC: "Charlie تعني نعم. نجحت كل الفحوص وتحركت الرموز.",
+      flagN: "November تعني لا. لم يتحرك شيء والسبب مسجل.",
+      flagL: "Lima تعني توقف. أوقف تنفيذ سيئ الوكيل حتى يستأنفه المالك.",
+      contents: "المحتويات",
+      entry: "قيد",
+      figures: "الأرقام لحظة القرار",
+      homeMenu: "الصفحة الأولى",
+      demoBox: "الخزنة التجريبية على devnet",
+      demoBoxBody: "سبعة قيود حقيقية سجلها الوكيل على Solana devnet بأسعار CoinGecko الحية.",
+      template: "التخطيط مقتبس من قالب Editorial من HTML5 UP",
+      hoistCaption: "كلمة PURSER مكتوبة بأعلام الإشارة.",
+    },
+  },
+  fr: {
+    nav: { receipts: "Journal des reçus" },
+    home: {
+      eyebrow: "Un commissaire de bord pour les agents IA sur Solana",
+      title: "Votre agent peut dépenser.",
+      accent: "Purser décide combien et note tout.",
+      lead: "À bord d'un navire, le commissaire garde la caisse et tient les comptes. Purser fait le même travail pour un agent IA sur Solana. Vos jetons restent dans un programme coffre, l'agent ne peut que demander, et chaque réponse entre dans un journal onchain avec les prix CoinGecko sur lesquels elle repose.",
+      cta1: "Ouvrir le journal des reçus",
+      cta2: "Entrer dans la chambre forte",
+      liveTitle: "La page du jour du journal de démonstration",
+      answersTitle: "Cinq questions à poser avant de confier de l'argent à un agent",
+      flowTitle: "Ce qui arrive à une demande",
+    },
+    receipts: {
+      title: "Le journal des reçus",
+      lead: "Chaque fois que l'agent demande à dépenser, le coffre inscrit une entrée sur Solana devnet, qu'il dise oui ou non. Ces entrées sont lues sur la chaîne au moment où vous ouvrez la page.",
+    },
+    console: { title: "La chambre forte" },
+    ed: {
+      flagsTitle: "Lire les pavillons",
+      flagsLead: "Chaque entrée du journal porte un vrai pavillon du Code international de signaux.",
+      flagC: "Charlie veut dire oui. Tous les contrôles sont passés et les jetons sont partis.",
+      flagN: "November veut dire non. Rien n'a bougé et la raison est consignée.",
+      flagL: "Lima veut dire stop. Une mauvaise exécution a mis l'agent en pause jusqu'à ce que le propriétaire le relance.",
+      contents: "Sommaire",
+      entry: "Entrée",
+      figures: "Les chiffres au moment de la décision",
+      homeMenu: "Accueil",
+      demoBox: "Coffre de démonstration sur devnet",
+      demoBoxBody: "Sept entrées réelles faites par l'agent sur Solana devnet avec des prix CoinGecko en direct.",
+      template: "Mise en page adaptée du modèle Editorial de HTML5 UP",
+      hoistCaption: "PURSER, épelé en pavillons de signalisation.",
+    },
+  },
+  es: {
+    nav: { receipts: "Diario de recibos" },
+    home: {
+      eyebrow: "Un sobrecargo de barco para agentes de IA en Solana",
+      title: "Tu agente puede gastar.",
+      accent: "Purser decide cuánto y lo anota todo.",
+      lead: "En un barco, el sobrecargo guarda la caja y lleva las cuentas. Purser hace el mismo trabajo para un agente de IA en Solana. Tus tokens se quedan en un programa bóveda, el agente solo puede pedir y cada respuesta entra en un diario onchain junto con los precios de CoinGecko en los que se basó.",
+      cta1: "Abrir el diario de recibos",
+      cta2: "Entrar a la cámara acorazada",
+      liveTitle: "La página de hoy del diario de demostración",
+      answersTitle: "Cinco preguntas antes de darle dinero a un agente",
+      flowTitle: "Lo que le pasa a una solicitud",
+    },
+    receipts: {
+      title: "El diario de recibos",
+      lead: "Cada vez que el agente pide gastar, la bóveda anota una entrada en Solana devnet, diga que sí o que no. Estas entradas se leen de la cadena en el momento en que abres la página.",
+    },
+    console: { title: "La cámara acorazada" },
+    ed: {
+      flagsTitle: "Cómo leer las banderas",
+      flagsLead: "Cada entrada del diario lleva una bandera real del Código Internacional de Señales.",
+      flagC: "Charlie significa sí. Todos los controles pasaron y los tokens se movieron.",
+      flagN: "November significa no. Nada se movió y el motivo queda registrado.",
+      flagL: "Lima significa alto. Una mala ejecución pausó al agente hasta que el dueño lo reanude.",
+      contents: "Contenido",
+      entry: "Entrada",
+      figures: "Las cifras en el momento de decidir",
+      homeMenu: "Portada",
+      demoBox: "Bóveda de demostración en devnet",
+      demoBoxBody: "Siete entradas reales hechas por el agente en Solana devnet con precios en vivo de CoinGecko.",
+      template: "Diseño adaptado de la plantilla Editorial de HTML5 UP",
+      hoistCaption: "PURSER, deletreado con banderas de señales.",
+    },
+  },
+  az: {
+    nav: { receipts: "Qəbz jurnalı" },
+    home: {
+      eyebrow: "Solana üzərində süni intellekt agentləri üçün gəmi xəzinədarı",
+      title: "Agentin xərcləyə bilər.",
+      accent: "Nə qədər xərcləyəcəyinə Purser qərar verir və hamısını yazır.",
+      lead: "Gəmidə kassanı və hesabları xəzinədar saxlayır. Purser eyni işi Solana üzərində süni intellekt agenti üçün görür. Tokenlərin seyf proqramında qalır, agent yalnız icazə istəyə bilər və hər cavab əsaslandığı CoinGecko qiymətləri ilə birlikdə zəncir üzərindəki jurnala yazılır.",
+      cta1: "Qəbz jurnalını aç",
+      cta2: "Seyf otağına keç",
+      liveTitle: "Demo jurnalının bugünkü səhifəsi",
+      answersTitle: "Agentə pul verməzdən əvvəl soruşmalı olduğun beş sual",
+      flowTitle: "Bir sorğunun başına gələnlər",
+    },
+    receipts: {
+      title: "Qəbz jurnalı",
+      lead: "Agent hər dəfə xərcləmək istəyəndə seyf, bəli desə də, xeyr desə də Solana devnet üzərində qeyd yaradır. Bu qeydlər səhifəni açdığın anda zəncirdən oxunur.",
+    },
+    console: { title: "Seyf otağı" },
+    ed: {
+      flagsTitle: "Bayraqları necə oxumalı",
+      flagsLead: "Jurnaldakı hər qeyd Beynəlxalq Siqnal Kodundan əsl bir bayraq daşıyır.",
+      flagC: "Charlie bəli deməkdir. Bütün yoxlamalardan keçdi və tokenlər göndərildi.",
+      flagN: "November xeyr deməkdir. Heç nə göndərilmədi və səbəb qeydə alındı.",
+      flagL: "Lima dayan deməkdir. Pis icra agenti dayandırdı, sahibi davam etdirənə qədər gözləyir.",
+      contents: "Mündəricat",
+      entry: "Qeyd",
+      figures: "Qərar anındakı rəqəmlər",
+      homeMenu: "Ön səhifə",
+      demoBox: "Devnet üzərində demo seyf",
+      demoBoxBody: "Agentin Solana devnet üzərində canlı CoinGecko qiymətləri ilə yaratdığı yeddi real qeyd.",
+      template: "Tərtibat HTML5 UP Editorial şablonundan uyğunlaşdırılıb",
+      hoistCaption: "Siqnal bayraqları ilə yazılmış PURSER.",
+    },
+  },
+};

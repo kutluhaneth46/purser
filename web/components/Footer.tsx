@@ -7,7 +7,7 @@ export function Footer() {
   const { t } = useI18n();
   return (
     <footer className="foot">
-      <div className="wrap foot-in">
+      <div className="foot-in">
         <div>
           <div className="dev">
             {t.footer.developed}{" "}
@@ -23,6 +23,12 @@ export function Footer() {
             {" · "}
             <a href={explorer("address", PROGRAM_ID)} target="_blank" rel="noreferrer">
               {t.footer.program}
+            </a>
+          </p>
+          <p className="credit small">
+            {t.ed.template} ·{" "}
+            <a href="https://html5up.net" target="_blank" rel="noreferrer">
+              html5up.net
             </a>
           </p>
         </div>
