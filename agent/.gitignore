@@ -1,0 +1,7 @@
+node_modules/
+state/
+evidence/
+secrets/
+.env
+*.log
+validator.pid

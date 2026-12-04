@@ -71,6 +71,7 @@ pub fn handle_spend(ctx: Context<Spend>, amount: u64, snapshot: MarketSnapshot) 
             fill_pending: vault.fill_pending,
             spent_today_usd: vault.spent_today_usd,
             mint: &ctx.accounts.mint.key(),
+            out_mint: ctx.accounts.fill_account.as_ref().map(|f| &f.mint),
             decimals: ctx.accounts.mint.decimals,
             balance: ctx.accounts.vault_token.amount,
             now,

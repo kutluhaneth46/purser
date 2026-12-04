@@ -84,6 +84,8 @@ pub struct SpendContext<'a> {
     pub fill_pending: bool,
     pub spent_today_usd: u64,
     pub mint: &'a Pubkey,
+    /// Mint the agent is buying when the spend is a swap.
+    pub out_mint: Option<&'a Pubkey>,
     pub decimals: u8,
     pub balance: u64,
     pub now: i64,
@@ -102,7 +104,9 @@ pub fn evaluate(ctx: &SpendContext, amount: u64, s: &MarketSnapshot) -> Result<E
         Decision::DeniedPaused
     } else if ctx.fill_pending {
         Decision::DeniedFillPending
-    } else if !p.allowed_mints.contains(ctx.mint) {
+    } else if !p.allowed_mints.contains(ctx.mint)
+        || ctx.out_mint.is_some_and(|m| !p.allowed_mints.contains(m))
+    {
         Decision::DeniedMintNotAllowed
     } else if s.observed_at > ctx.now + MAX_CLOCK_SKEW_SECS
         || ctx.now.saturating_sub(s.observed_at) > p.max_snapshot_age_secs
@@ -168,6 +172,7 @@ mod tests {
             fill_pending: false,
             spent_today_usd: spent,
             mint,
+            out_mint: None,
             decimals: 9,
             balance: 10_000_000_000,
             now: 1_800_000_000,

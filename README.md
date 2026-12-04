@@ -4,7 +4,7 @@
 
 I built Purser for the Long Tail hackathon by CoinGecko API and Superteam, AI Agents track. All code in this repository was written from 1 December 2026 onward.
 
-> Status: step 1 of 4. The onchain program and its tests are done and the devnet deployment is next. The agent, the dashboard, screenshots and the demo video follow.
+> Status: step 2 of 4. The onchain program is live on devnet and the agent runs end to end against it. The dashboard, screenshots and the demo video follow.
 
 ## The problem
 
@@ -20,7 +20,7 @@ Giving an agent a wallet today means giving it a private key and hoping for the 
 
 ## Onchain program
 
-Program ID: `6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP`, devnet deployment in progress.
+Program ID: [`6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP`](https://explorer.solana.com/address/6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP?cluster=devnet), deployed on devnet.
 
 | Instruction | Signer | What it does |
 | --- | --- | --- |
@@ -33,18 +33,72 @@ Program ID: `6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP`, devnet deployment in
 | `spend` | agent | Checks the policy against the market snapshot, writes a receipt, moves tokens only when allowed |
 | `record_fill` | agent or owner | Measures the real swap output from onchain balances and pauses the agent on drift |
 
-A denied request does not revert. It writes a receipt with the reason, so the audit trail also shows what the agent was stopped from doing. The reasons are paused, mint not allowed, stale snapshot, bad price, price deviation, thin liquidity, young pool, per transaction cap, daily cap, insufficient balance and fill pending. While a swap fill is pending the vault refuses new spends, so the agent cannot skip the check.
+A denied request does not revert. It writes a receipt with the reason, so the audit trail also shows what the agent was stopped from doing. The reasons are paused, mint not allowed, stale snapshot, bad price, price deviation, thin liquidity, young pool, per transaction cap, daily cap, insufficient balance and fill pending. A swap whose output mint is not on the allowed list is denied as well. While a swap fill is pending the vault refuses new spends, so the agent cannot skip the check.
+
+## The agent
+
+The agent in [`agent/`](agent) is written in TypeScript. It has two actions:
+
+* **pay**: send a stablecoin from the vault to a merchant.
+* **swap**: trade one vault token for another through a venue, then prove onchain what actually came back.
+
+For every action it reads CoinGecko, refuses obviously bad tokens before asking the vault, builds the market snapshot, saves the raw responses as an evidence file, puts the hash of that file in the request and lets the program decide. After a swap it reads the price again and calls `record_fill`.
+
+```bash
+cd agent
+npm install
+cp ../.env.example .env        # then put your own CoinGecko key in .env
+npm run purser -- setup        # keys, test mints, vault, signed policy, 500 test USDC
+npm run purser -- demo         # the full story below
+npm run purser -- receipts     # every receipt read back from chain
+npm run purser -- verify 2     # recompute the hash and price of receipt 2 from the saved evidence
+npm run purser -- status
+npm run purser -- pay USDC 12
+npm run purser -- swap USDC JUP 10 fair
+npm run purser -- pause        # owner kill switch, then unpause
+```
+
+`CLUSTER=localnet` runs against `solana-test-validator` with the program loaded, `CLUSTER=devnet` runs against the live deployment. On devnet the setup is paid by the `FUNDER` keypair from the secrets folder.
+
+### Demo run on devnet
+
+This is a real run on devnet against vault [`HTuT6eycgcuJDf82EZC9LNmYtZnLcvAgnGJBKELXNhsA`](https://explorer.solana.com/address/HTuT6eycgcuJDf82EZC9LNmYtZnLcvAgnGJBKELXNhsA?cluster=devnet), with live CoinGecko prices:
+
+| # | Request | Decision | Why |
+| --- | --- | --- | --- |
+| 0 | pay 12 USDC | allowed | price gap 11 bps, reference pool liquidity about $14.9M |
+| 1 | pay 80 USDC | denied per tx cap | policy allows $50 per transaction |
+| 2 | swap 10 USDC to JUP, fair venue | allowed | fill measured onchain, drift 30 bps |
+| 3 | swap 10 USDC to JUP, quote 4 percent off | denied price deviation | gap 400 bps, policy allows 150 |
+| 4 | swap 20 USDC to JUP, venue delivers short | allowed | fill came back $18.31 for $19.96, drift 827 bps, agent paused automatically |
+| 5 | pay 5 USDC | denied paused | the agent is locked out until the owner acts |
+| 6 | pay 5 USDC after the owner resumed | allowed | |
+
+`verify 2` recomputed the evidence hash and the JUP price from the saved responses and both matched the receipt on chain. On localnet the same demo also shows a swap into a freshly launched token being denied for thin liquidity. That step only runs when CoinGecko's newest pools include a clean token priced above a tenth of a cent, so it is skipped when none is found.
+
+### About the swap venue
+
+Jupiter and real liquidity do not exist on localnet or devnet, so swaps go through a **simulated venue** in [`agent/src/venue.ts`](agent/src/venue.ts). It is a stand in, not a market. It prices its quotes from live CoinGecko data and delivers the output token by minting it into the vault, because it holds the mint authority of the test mints. The amounts are real token transfers on the test cluster and the vault measures them like any other fill, but no real market is touched. It has three modes so the demo can show an honest venue (`fair`, 0.3 percent under market), a venue that quotes badly (`wide`, 4 percent under) and a venue that quotes fairly and then delivers 8 percent short (`short`). On mainnet the venue would be a real aggregator and nothing in the program changes.
+
+The test mints mirror real tokens. Test USDC is priced by CoinGecko data for mainnet USDC, test JUP by mainnet JUP, and the fresh token by a pool picked live from CoinGecko's newest Solana pools.
 
 ## How CoinGecko API is used
 
-The agent in step 2 reads these endpoints before every request and passes the values into `spend` as a market snapshot:
+The agent calls the CoinGecko Pro API with the key in the `x-cg-pro-api-key` header. The key is read from `.env` and never logged or stored. Every call below is real and is used in each decision:
 
-* `/onchain/simple/networks/solana/token_price/{addresses}` and `/simple/price` for the reference USD price
-* `/onchain/networks/solana/tokens/{address}/pools` for the deepest pool, its liquidity and its creation time
-* `/onchain/networks/solana/tokens/{address}/info` for mint and freeze authority checks
-* the onchain token price again after a swap, to value the fill in `record_fill`
+| Endpoint | What it feeds |
+| --- | --- |
+| `/onchain/simple/networks/solana/token_price/{addresses}?include_total_reserve_in_usd=true` | The onchain DEX price of the token being spent, and the price used to value a swap fill |
+| `/simple/price?ids=...&vs_currencies=usd&include_last_updated_at=true&precision=full` | The aggregated market price. For a payment the vault compares the DEX price against it, so a depegged or manipulated pool is caught |
+| `/onchain/networks/solana/tokens/{address}/pools?sort=h24_volume_usd_liquidity_desc` | The reference pool, its liquidity and its creation time, for the liquidity and pool age checks |
+| `/onchain/networks/solana/tokens/{address}/info` | Mint and freeze authority, honeypot flag and top 10 holder share, so the agent refuses risky tokens before it asks |
+| `/onchain/networks/solana/new_pools` | Picks a freshly launched token during setup, to show the young pool and thin liquidity checks on real data |
 
-The raw responses are hashed and the hash goes into the receipt. Data shown in the dashboard will carry CoinGecko attribution as the brand guide requires.
+The reference pool is the one with the most trading in the last 24 hours, not the one with the largest reserve. While building this I found pools pairing USDC with worthless tokens that report billions of dollars in reserve and are only days old. Choosing by reserve made a plain USDC payment look like a young pool. Choosing by real volume fixed it.
+
+Each set of raw responses is saved as an evidence file with the endpoint (without the key), the HTTP status, the `x-request-id` header, the `data.id` of the body, the time it arrived and the body exactly as received. The SHA256 of that file is written into the receipt as `source_hash`, so a receipt can be tied back to the exact responses it was decided on.
+
+Price data provided by [CoinGecko](https://www.coingecko.com/en/api).
 
 ## How Solana is used
 
@@ -54,14 +108,22 @@ The raw responses are hashed and the hash goes into the receipt. Data shown in t
 
 ## Run it yourself
 
-Requirements: Rust, Solana CLI 3.x and Anchor 1.1.
+Requirements: Rust, Agave (Solana CLI) 4.3, Anchor 1.2.2 and Node 22.
 
 ```bash
 anchor build
 cargo test
+cd agent && npm install && npm test
 ```
 
-The tests run the compiled program inside LiteSVM. They cover policy signing and validation, agent registration and revocation, every deny reason, the daily cap reset, fill measurement, single and cumulative drift pauses, the owner kill switch and withdrawals.
+The Rust tests run the compiled program inside LiteSVM. They cover policy signing and validation, agent registration and revocation, every deny reason including a swap into a mint outside the policy, the daily cap reset, fill measurement, single and cumulative drift pauses, the owner kill switch and withdrawals. There are 16 of them. The agent tests cover the fixed point math, parsing of real CoinGecko responses, the reference pool choice, the risk flags, the evidence hash and the venue quotes.
+
+To try the agent locally:
+
+```bash
+solana-test-validator --reset --bpf-program 6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP target/deploy/purser.so
+cd agent && CLUSTER=localnet npm run purser -- setup && CLUSTER=localnet npm run purser -- demo
+```
 
 To deploy your own copy to devnet:
 
@@ -69,7 +131,9 @@ To deploy your own copy to devnet:
 PAYER=path/to/payer.json PROGRAM_KEYPAIR=path/to/program-keypair.json scripts/deploy-devnet.sh
 ```
 
-Copy `.env.example` to `.env` for the agent. The API key stays on the server side and is never committed.
+### A note on the devnet build
+
+Devnet now only accepts programs compiled to SBPF v3. Builds from Solana CLI 3.x produce older versions and the deploy fails with an sbpf_version error. I build with Agave 4.3 and Anchor 1.2.2, which emit v3, and the deploy script checks the ELF flags before it spends anything.
 
 ## Screenshots
 
@@ -77,8 +141,8 @@ Coming with the dashboard.
 
 ## Roadmap
 
-1. Onchain vault program and tests. Done. Devnet deployment in progress.
-2. TypeScript agent that reads CoinGecko data, builds snapshots and calls the vault.
+1. Onchain vault program and tests. Done, live on devnet.
+2. TypeScript agent that reads CoinGecko data, builds snapshots and calls the vault. Done.
 3. Next.js dashboard for the owner to sign policies and browse receipts.
 4. Screenshots and a three minute demo video.
 

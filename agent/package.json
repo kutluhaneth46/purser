@@ -1,0 +1,26 @@
+{
+  "name": "purser-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent that spends only through the Purser vault, grounded in CoinGecko data",
+  "scripts": {
+    "purser": "tsx src/cli.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bn.js": "^5.2.5",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.2.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

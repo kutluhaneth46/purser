@@ -35,9 +35,9 @@ pub struct MarketSnapshot {
     pub price_usd: u64,
     /// USD price implied by the execution quote, in micro USD.
     pub quote_price_usd: u64,
-    /// Liquidity of the deepest pool, in whole USD.
+    /// Liquidity of the reference pool, the most traded one, in whole USD.
     pub liquidity_usd: u64,
-    /// Unix time the deepest pool was created.
+    /// Unix time the reference pool was created.
     pub pool_created_at: i64,
     /// Unix time the data was read.
     pub observed_at: i64,

@@ -627,3 +627,18 @@ fn vault_token_account_must_be_owned_by_vault() {
     a.vault_token = agent_usdc;
     expect_err(spend(&mut env, a), "WrongVaultTokenAccount");
 }
+
+#[test]
+fn swap_into_a_mint_outside_the_policy_is_denied() {
+    let mut env = setup();
+    let other = env.other;
+    let vault_other = open_token_account(&mut env, other);
+    let mut a = spend_args(&env, 10 * USD);
+    a.fill_account = Some(vault_other);
+    let r = spend(&mut env, a).unwrap();
+    let rc: Receipt = read(&env.svm, &r);
+    assert_eq!(rc.decision, Decision::DeniedMintNotAllowed);
+    assert_eq!(rc.fill_status, FillStatus::NotTracked);
+    assert!(!read::<Vault>(&env.svm, &env.vault).fill_pending);
+    assert_eq!(balance(&env.svm, &env.payee), 0);
+}

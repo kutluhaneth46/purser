@@ -1098,14 +1098,14 @@
           {
             "name": "liquidity_usd",
             "docs": [
-              "Liquidity of the deepest pool, in whole USD."
+              "Liquidity of the reference pool, the most traded one, in whole USD."
             ],
             "type": "u64"
           },
           {
             "name": "pool_created_at",
             "docs": [
-              "Unix time the deepest pool was created."
+              "Unix time the reference pool was created."
             ],
             "type": "i64"
           },
