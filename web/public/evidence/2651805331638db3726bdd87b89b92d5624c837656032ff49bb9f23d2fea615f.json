@@ -1,0 +1,18 @@
+{
+  "hash": "2651805331638db3726bdd87b89b92d5624c837656032ff49bb9f23d2fea615f",
+  "derived": {
+    "outPriceUsd": "216469",
+    "receipt": "EgUMCE78GuAHGnkaSsjmU8h1xf1wBPMDa4jEGJzzQWxP"
+  },
+  "purpose": "fill for receipt 2",
+  "responses": [
+    {
+      "endpoint": "/onchain/simple/networks/solana/token_price/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?include_total_reserve_in_usd=true",
+      "status": 200,
+      "requestId": "e12c4560-a6ce-4455-9135-42ea1684214e",
+      "dataId": "eaa3b851-9092-4323-9faf-9ae02b0e1909",
+      "fetchedAt": 1796424013,
+      "body": "{\"data\":{\"id\":\"eaa3b851-9092-4323-9faf-9ae02b0e1909\",\"type\":\"simple_token_price\",\"attributes\":{\"token_prices\":{\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\":\"0.216468736362122767703374600672560885809874045936426303564422076\"},\"total_reserve_in_usd\":{\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\":\"2942947.35798180881052581470290303326147735473267099293903826745150510273779689297234866691065\"}}}}"
+    }
+  ]
+}

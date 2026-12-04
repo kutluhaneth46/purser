@@ -1,0 +1,1638 @@
+{
+  "address": "6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP",
+  "metadata": {
+    "name": "purser",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Owner signed spending vault for autonomous agents on Solana"
+  },
+  "instructions": [
+    {
+      "name": "init_vault",
+      "docs": [
+        "Owner creates a vault and signs its first policy."
+      ],
+      "discriminator": [
+        77,
+        79,
+        85,
+        150,
+        33,
+        217,
+        52,
+        106
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "arg",
+                "path": "vault_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "vault_id",
+          "type": "u64"
+        },
+        {
+          "name": "policy",
+          "type": {
+            "defined": {
+              "name": "Policy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "open_token_account",
+      "docs": [
+        "Creates the vault token account for a mint. Anyone may pay for it."
+      ],
+      "discriminator": [
+        77,
+        240,
+        240,
+        35,
+        150,
+        89,
+        234,
+        157
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "vault_token",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "pause",
+      "discriminator": [
+        211,
+        22,
+        221,
+        251,
+        74,
+        121,
+        193,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "record_fill",
+      "docs": [
+        "Measures what actually came back after a swap and pauses the agent",
+        "when the loss versus the reference price is too large."
+      ],
+      "discriminator": [
+        111,
+        238,
+        183,
+        82,
+        73,
+        168,
+        151,
+        125
+      ],
+      "accounts": [
+        {
+          "name": "reporter",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "receipt.index",
+                "account": "Receipt"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fill_account"
+        },
+        {
+          "name": "out_mint"
+        }
+      ],
+      "args": [
+        {
+          "name": "fill",
+          "type": {
+            "defined": {
+              "name": "FillSnapshot"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_agent",
+      "docs": [
+        "Owner registers the agent key. Pass the default key to revoke it."
+      ],
+      "discriminator": [
+        154,
+        74,
+        121,
+        91,
+        137,
+        19,
+        101,
+        166
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "agent",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "set_policy",
+      "docs": [
+        "Owner signs a new policy. The version goes up and the hash changes."
+      ],
+      "discriminator": [
+        40,
+        133,
+        12,
+        157,
+        235,
+        202,
+        2,
+        132
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "policy",
+          "type": {
+            "defined": {
+              "name": "Policy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "spend",
+      "docs": [
+        "Agent asks to spend. The vault checks the policy against the snapshot,",
+        "writes a receipt either way, and only moves tokens when allowed."
+      ],
+      "discriminator": [
+        242,
+        205,
+        255,
+        87,
+        101,
+        217,
+        245,
+        57
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "vault_token",
+          "writable": true
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.receipt_count",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fill_account",
+          "docs": [
+            "Optional vault token account where the swap output must land.",
+            "When given, the vault holds further spends until the fill is recorded."
+          ],
+          "optional": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "snapshot",
+          "type": {
+            "defined": {
+              "name": "MarketSnapshot"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unpause",
+      "docs": [
+        "Owner resumes the agent. Clears accumulated drift and any stuck fill."
+      ],
+      "discriminator": [
+        169,
+        144,
+        4,
+        38,
+        10,
+        141,
+        188,
+        255
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdraw",
+      "discriminator": [
+        183,
+        18,
+        70,
+        156,
+        148,
+        109,
+        161,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.owner",
+                "account": "Vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "vault_token",
+          "writable": true
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Receipt",
+      "discriminator": [
+        39,
+        154,
+        73,
+        106,
+        80,
+        102,
+        145,
+        153
+      ]
+    },
+    {
+      "name": "Vault",
+      "discriminator": [
+        211,
+        8,
+        232,
+        43,
+        2,
+        152,
+        117,
+        119
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AgentSet",
+      "discriminator": [
+        205,
+        125,
+        51,
+        16,
+        30,
+        110,
+        117,
+        11
+      ]
+    },
+    {
+      "name": "FillRecorded",
+      "discriminator": [
+        242,
+        171,
+        105,
+        186,
+        40,
+        32,
+        92,
+        26
+      ]
+    },
+    {
+      "name": "PolicySigned",
+      "discriminator": [
+        67,
+        77,
+        46,
+        187,
+        108,
+        85,
+        30,
+        211
+      ]
+    },
+    {
+      "name": "SpendDecided",
+      "discriminator": [
+        27,
+        43,
+        210,
+        190,
+        77,
+        51,
+        135,
+        214
+      ]
+    },
+    {
+      "name": "VaultPaused",
+      "discriminator": [
+        198,
+        157,
+        22,
+        151,
+        68,
+        100,
+        162,
+        35
+      ]
+    },
+    {
+      "name": "VaultResumed",
+      "discriminator": [
+        208,
+        173,
+        238,
+        64,
+        33,
+        63,
+        226,
+        151
+      ]
+    },
+    {
+      "name": "Withdrawn",
+      "discriminator": [
+        20,
+        89,
+        223,
+        198,
+        194,
+        124,
+        219,
+        13
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NotOwner",
+      "msg": "Only the vault owner can do this"
+    },
+    {
+      "code": 6001,
+      "name": "NotAgent",
+      "msg": "Signer is not the registered agent of this vault"
+    },
+    {
+      "code": 6002,
+      "name": "NotOwnerOrAgent",
+      "msg": "Signer is neither the owner nor the agent"
+    },
+    {
+      "code": 6003,
+      "name": "TooManyMints",
+      "msg": "Policy allows too many mints"
+    },
+    {
+      "code": 6004,
+      "name": "DuplicateMint",
+      "msg": "Policy has a duplicate mint"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidCaps",
+      "msg": "Per transaction cap must be positive and not above the daily cap"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidBps",
+      "msg": "A basis point value is above 10000"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidSnapshotAge",
+      "msg": "Snapshot age limit must be positive"
+    },
+    {
+      "code": 6008,
+      "name": "ZeroAmount",
+      "msg": "Amount must be positive"
+    },
+    {
+      "code": 6009,
+      "name": "WrongVaultTokenAccount",
+      "msg": "Token account does not belong to this vault"
+    },
+    {
+      "code": 6010,
+      "name": "MintMismatch",
+      "msg": "Token account mint does not match"
+    },
+    {
+      "code": 6011,
+      "name": "ReceiptVaultMismatch",
+      "msg": "Receipt does not belong to this vault"
+    },
+    {
+      "code": 6012,
+      "name": "NoPendingFill",
+      "msg": "This receipt has no pending fill"
+    },
+    {
+      "code": 6013,
+      "name": "FillAccountMismatch",
+      "msg": "Fill token account does not match the receipt"
+    },
+    {
+      "code": 6014,
+      "name": "StaleFillSnapshot",
+      "msg": "Fill price snapshot is stale or in the future"
+    },
+    {
+      "code": 6015,
+      "name": "BadFillPrice",
+      "msg": "Fill price must be positive"
+    },
+    {
+      "code": 6016,
+      "name": "BadFillAccount",
+      "msg": "Fill account must be a different vault token account"
+    },
+    {
+      "code": 6017,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "AgentSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Decision",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Allowed"
+          },
+          {
+            "name": "DeniedPaused"
+          },
+          {
+            "name": "DeniedMintNotAllowed"
+          },
+          {
+            "name": "DeniedStaleSnapshot"
+          },
+          {
+            "name": "DeniedBadPrice"
+          },
+          {
+            "name": "DeniedPriceDeviation"
+          },
+          {
+            "name": "DeniedThinLiquidity"
+          },
+          {
+            "name": "DeniedYoungPool"
+          },
+          {
+            "name": "DeniedPerTxCap"
+          },
+          {
+            "name": "DeniedDailyCap"
+          },
+          {
+            "name": "DeniedInsufficientBalance"
+          },
+          {
+            "name": "DeniedFillPending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FillRecorded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "receipt",
+            "type": "pubkey"
+          },
+          {
+            "name": "received",
+            "type": "u64"
+          },
+          {
+            "name": "out_usd",
+            "type": "u64"
+          },
+          {
+            "name": "drift_bps",
+            "type": "u64"
+          },
+          {
+            "name": "cumulative_drift_bps",
+            "type": "u64"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FillSnapshot",
+      "docs": [
+        "Coingecko price used to value what came back after a swap."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "out_price_usd",
+            "type": "u64"
+          },
+          {
+            "name": "observed_at",
+            "type": "i64"
+          },
+          {
+            "name": "source_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "FillStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "NotTracked"
+          },
+          {
+            "name": "Pending"
+          },
+          {
+            "name": "Recorded"
+          },
+          {
+            "name": "Waived"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketSnapshot",
+      "docs": [
+        "Market data the agent read from Coingecko right before acting.",
+        "`source_hash` is the SHA256 of the raw API responses, so anyone holding",
+        "the saved responses can prove which data a decision was based on."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "price_usd",
+            "docs": [
+              "Coingecko USD price of one whole token, in micro USD."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "quote_price_usd",
+            "docs": [
+              "USD price implied by the execution quote, in micro USD."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "liquidity_usd",
+            "docs": [
+              "Liquidity of the reference pool, the most traded one, in whole USD."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pool_created_at",
+            "docs": [
+              "Unix time the reference pool was created."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "observed_at",
+            "docs": [
+              "Unix time the data was read."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "source_hash",
+            "docs": [
+              "SHA256 of the raw Coingecko responses."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PauseReason",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "None"
+          },
+          {
+            "name": "Owner"
+          },
+          {
+            "name": "FillDrift"
+          },
+          {
+            "name": "CumulativeDrift"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Policy",
+      "docs": [
+        "Rules the owner signs. The agent can never change them."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "daily_cap_usd",
+            "docs": [
+              "Most the agent may spend in one UTC day, in micro USD."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "per_tx_cap_usd",
+            "docs": [
+              "Most the agent may spend in one transaction, in micro USD."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_price_deviation_bps",
+            "docs": [
+              "Largest allowed gap between the execution quote and the Coingecko price."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "min_liquidity_usd",
+            "docs": [
+              "Smallest pool liquidity the token must have, in whole USD."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "min_pool_age_secs",
+            "docs": [
+              "Youngest pool the agent may touch, in seconds."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "max_snapshot_age_secs",
+            "docs": [
+              "Oldest market snapshot the vault accepts, in seconds."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "max_fill_drift_bps",
+            "docs": [
+              "One fill that loses more than this versus the reference pauses the agent."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_cumulative_drift_bps",
+            "docs": [
+              "Accumulated fill loss above this pauses the agent."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "allowed_mints",
+            "docs": [
+              "Mints the agent may spend."
+            ],
+            "type": {
+              "vec": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PolicySigned",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "version",
+            "type": "u32"
+          },
+          {
+            "name": "policy_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Receipt",
+      "docs": [
+        "One allow or deny decision, kept onchain for good."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          },
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "decision",
+            "type": {
+              "defined": {
+                "name": "Decision"
+              }
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "usd_value",
+            "type": "u64"
+          },
+          {
+            "name": "price_usd",
+            "type": "u64"
+          },
+          {
+            "name": "quote_price_usd",
+            "type": "u64"
+          },
+          {
+            "name": "deviation_bps",
+            "type": "u64"
+          },
+          {
+            "name": "liquidity_usd",
+            "type": "u64"
+          },
+          {
+            "name": "pool_created_at",
+            "type": "i64"
+          },
+          {
+            "name": "observed_at",
+            "type": "i64"
+          },
+          {
+            "name": "source_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "policy_version",
+            "type": "u32"
+          },
+          {
+            "name": "policy_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "decided_at",
+            "type": "i64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "fill_status",
+            "type": {
+              "defined": {
+                "name": "FillStatus"
+              }
+            }
+          },
+          {
+            "name": "fill_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "fill_balance_before",
+            "type": "u64"
+          },
+          {
+            "name": "fill_received",
+            "type": "u64"
+          },
+          {
+            "name": "fill_out_price_usd",
+            "type": "u64"
+          },
+          {
+            "name": "fill_out_usd",
+            "type": "u64"
+          },
+          {
+            "name": "fill_drift_bps",
+            "type": "u64"
+          },
+          {
+            "name": "fill_source_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "fill_observed_at",
+            "type": "i64"
+          },
+          {
+            "name": "fill_recorded_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SpendDecided",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "receipt",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          },
+          {
+            "name": "decision",
+            "type": {
+              "defined": {
+                "name": "Decision"
+              }
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "usd_value",
+            "type": "u64"
+          },
+          {
+            "name": "deviation_bps",
+            "type": "u64"
+          },
+          {
+            "name": "source_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault_id",
+            "type": "u64"
+          },
+          {
+            "name": "agent",
+            "docs": [
+              "Registered agent. The default key means no agent."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "policy",
+            "type": {
+              "defined": {
+                "name": "Policy"
+              }
+            }
+          },
+          {
+            "name": "policy_version",
+            "type": "u32"
+          },
+          {
+            "name": "policy_hash",
+            "docs": [
+              "SHA256 of the serialized policy, copied into every receipt."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "policy_set_at",
+            "type": "i64"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "pause_reason",
+            "type": {
+              "defined": {
+                "name": "PauseReason"
+              }
+            }
+          },
+          {
+            "name": "day_index",
+            "type": "i64"
+          },
+          {
+            "name": "spent_today_usd",
+            "type": "u64"
+          },
+          {
+            "name": "total_spent_usd",
+            "type": "u64"
+          },
+          {
+            "name": "receipt_count",
+            "type": "u64"
+          },
+          {
+            "name": "allowed_count",
+            "type": "u64"
+          },
+          {
+            "name": "denied_count",
+            "type": "u64"
+          },
+          {
+            "name": "cumulative_drift_bps",
+            "type": "u64"
+          },
+          {
+            "name": "fill_pending",
+            "type": "bool"
+          },
+          {
+            "name": "pending_receipt",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultPaused",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "reason",
+            "type": {
+              "defined": {
+                "name": "PauseReason"
+              }
+            }
+          },
+          {
+            "name": "cumulative_drift_bps",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultResumed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Withdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "RECEIPT_SEED",
+      "type": "bytes",
+      "value": "[114, 101, 99, 101, 105, 112, 116]"
+    },
+    {
+      "name": "VAULT_SEED",
+      "type": "bytes",
+      "value": "[118, 97, 117, 108, 116]"
+    }
+  ]
+}
