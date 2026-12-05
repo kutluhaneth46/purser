@@ -90,9 +90,10 @@ export function ConsoleView() {
   const [wd, setWd] = useState<{ mint: string; amount: string }>({ mint: "", amount: "" });
   const [status, setStatus] = useState<{ kind: "sign" | "confirm" | "done" | "failed"; sig?: string; detail?: string } | null>(null);
 
-  const loadVault = useCallback(async (a: string) => {
+  const loadVault = useCallback(async (a: string, fresh = false) => {
     setSelected(a);
-    const r = await fetch(`/api/vault/${a}`, { cache: "no-store" });
+    // after a signed transaction, skip the edge cache so the new state shows at once
+    const r = await fetch(fresh ? `/api/vault/${a}?fresh=${Date.now()}` : `/api/vault/${a}`, { cache: "no-store" });
     if (!r.ok) return setBundle(null);
     const b = (await r.json()) as VaultBundle;
     setBundle(b);
@@ -126,7 +127,7 @@ export function ConsoleView() {
       const sig = await w.signAndSend(j.tx, (s) => setStatus({ kind: s }));
       setStatus({ kind: "done", sig });
       if (body.kind === "initVault") await loadMine(w.publicKey);
-      else await loadVault(j.vault);
+      else await loadVault(j.vault, true);
     } catch (e) {
       setStatus({ kind: "failed", detail: e instanceof Error ? e.message.slice(0, 160) : "" });
     }

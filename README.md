@@ -6,7 +6,15 @@ I built Purser for the Long Tail hackathon by CoinGecko API and Superteam, AI Ag
 
 **Live dashboard: [purser.kutluhaneth.com](https://purser.kutluhaneth.com)**
 
-> Status: step 3 of 4. The onchain program is live on devnet, the agent runs end to end against it and the dashboard reads every receipt straight from chain. The demo video follows.
+> Status: complete for the hackathon. The onchain program is live on devnet, the agent runs end to end against it, the dashboard reads every receipt straight from chain and the demo video walks through all of it.
+
+## Demo video
+
+**Watch the demo (2:26): link will be added here after upload.**
+
+In under three minutes I show the problem, the owner signed policy, how CoinGecko data drives each allow or deny, the receipts log with its evidence check, a price gap deny, a cap deny, the automatic pause after a short fill, the same receipts on Solana Explorer, and a real pause and resume signed on devnet from the owner console. The swap venue in the video is the simulated devnet venue described below, and I say so in the narration.
+
+The narration and the English subtitles are mine. The quiet background music is an original ambient pad I generated for this video, so it carries no third party license.
 
 ## The problem
 
@@ -121,13 +129,19 @@ The reference pool is the one with the most trading in the last 24 hours, not th
 
 Each set of raw responses is saved as an evidence file with the endpoint (without the key), the HTTP status, the `x-request-id` header, the `data.id` of the body, the time it arrived and the body exactly as received. The SHA256 of that file is written into the receipt as `source_hash`, so a receipt can be tied back to the exact responses it was decided on.
 
-Price data provided by [CoinGecko](https://www.coingecko.com/en/api).
+### Attribution
+
+<a href="https://www.coingecko.com/en/api?utm_source=purser&utm_medium=referral"><img src="web/public/coingecko.svg" width="20" height="20" alt="CoinGecko logo"></a> Data powered by [CoinGecko API](https://www.coingecko.com/en/api?utm_source=purser&utm_medium=referral). Onchain pool and token data provided by [GeckoTerminal](https://www.geckoterminal.com/?utm_source=purser&utm_medium=referral).
+
+The dashboard shows the same attribution with the CoinGecko logo next to the data, in the sidebar, on the receipts log and on the how it works page. Purser is my own independent project and is not affiliated with or endorsed by CoinGecko.
 
 ## How Solana is used
 
-* An Anchor program enforces the policy onchain. Funds can only leave the vault through it.
-* Vault and receipts are PDAs, so the full decision history is public and verifiable.
-* Swap output is measured from SPL token balances onchain, not reported by the agent.
+* An Anchor program on devnet, [`6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP`](https://explorer.solana.com/address/6Qru2ya9JhTRG7afXzZNxcyHuZHmYRB5eAVNP7ohgEtP?cluster=devnet), enforces the policy. Funds can only leave the vault through it.
+* Tokens sit in SPL token accounts owned by the vault PDA. The agent key can ask to spend but can never move them directly.
+* Every request, allowed or denied, becomes a Receipt PDA with the CoinGecko figures, the policy hash and the evidence hash, so the full decision history is public and verifiable on Solana Explorer. The demo vault is [`HTuT6eycgcuJDf82EZC9LNmYtZnLcvAgnGJBKELXNhsA`](https://explorer.solana.com/address/HTuT6eycgcuJDf82EZC9LNmYtZnLcvAgnGJBKELXNhsA?cluster=devnet).
+* Swap output is measured from SPL token balances onchain, not reported by the agent, and the program pauses the agent by itself when the loss passes the signed limit.
+* The owner signs every policy change, pause, resume and withdrawal in a Solana wallet such as Phantom, Solflare or Backpack. The dashboard server only builds the unsigned transaction from the program IDL.
 
 ## Run it yourself
 
@@ -181,7 +195,7 @@ How it works:
 1. Onchain vault program and tests. Done, live on devnet.
 2. TypeScript agent that reads CoinGecko data, builds snapshots and calls the vault. Done.
 3. Next.js dashboard for the owner to sign policies and browse receipts. Done, live at [purser.kutluhaneth.com](https://purser.kutluhaneth.com).
-4. A three minute demo video.
+4. A demo video under three minutes. Done, see [Demo video](#demo-video).
 
 ## License
 
