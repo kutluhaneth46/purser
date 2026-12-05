@@ -3,6 +3,7 @@ export const DEMO_VAULT = "HTuT6eycgcuJDf82EZC9LNmYtZnLcvAgnGJBKELXNhsA";
 export const CLUSTER = "devnet";
 export const PUBLIC_RPC = "https://api.devnet.solana.com";
 export const REPO = "https://github.com/kutluhaneth46/purser";
+export const DEMO_VIDEO = "https://youtu.be/mAsOrua3dY0";
 export const LINKS = {
   x: "https://x.com/kutluhaneth",
   telegram: "https://t.me/kutluhaneth",

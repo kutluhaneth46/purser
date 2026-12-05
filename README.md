@@ -10,7 +10,9 @@ I built Purser for the Long Tail hackathon by CoinGecko API and Superteam, AI Ag
 
 ## Demo video
 
-**Watch the demo (2:26): link will be added here after upload.**
+**Watch the demo (2:26):** [Purser: A Spending Vault for AI Agents on Solana, Powered by CoinGecko Data](https://youtu.be/mAsOrua3dY0)
+
+[![Watch the Purser demo](https://img.youtube.com/vi/mAsOrua3dY0/hqdefault.jpg)](https://youtu.be/mAsOrua3dY0)
 
 In under three minutes I show the problem, the owner signed policy, how CoinGecko data drives each allow or deny, the receipts log with its evidence check, a price gap deny, a cap deny, the automatic pause after a short fill, the same receipts on Solana Explorer, and a real pause and resume signed on devnet from the owner console. The swap venue in the video is the simulated devnet venue described below, and I say so in the narration.
 

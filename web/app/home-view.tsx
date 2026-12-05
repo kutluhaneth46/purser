@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { DEMO_VAULT } from "@/lib/config";
+import { DEMO_VAULT, DEMO_VIDEO } from "@/lib/config";
 import type { VaultBundle } from "@/lib/types";
 import { useI18n } from "@/components/I18n";
 import { Attribution } from "@/components/Attribution";
@@ -42,6 +42,11 @@ export function HomeView() {
               <Link className="button big" href="/vault">
                 {t.home.cta2}
               </Link>
+            </li>
+            <li>
+              <a className="button big" href={DEMO_VIDEO} target="_blank" rel="noreferrer">
+                {t.ed.watchDemo}
+              </a>
             </li>
           </ul>
         </div>

@@ -13,6 +13,7 @@ export interface Ed {
   demoBoxBody: string;
   template: string;
   hoistCaption: string;
+  watchDemo: string;
 }
 export interface Over {
   nav: { receipts: string };
@@ -55,6 +56,7 @@ export const OVER: Record<string, Over> = {
       demoBoxBody: "Seven real entries made by the agent on Solana devnet with live CoinGecko prices.",
       template: "Layout adapted from Editorial by HTML5 UP",
       hoistCaption: "PURSER, spelled in signal flags.",
+      watchDemo: "Watch the demo",
     },
   },
   tr: {
@@ -89,6 +91,7 @@ export const OVER: Record<string, Over> = {
       demoBoxBody: "Ajanın Solana devnet'te canlı CoinGecko fiyatlarıyla yaptığı yedi gerçek kayıt.",
       template: "Düzen, HTML5 UP'ın Editorial şablonundan uyarlandı",
       hoistCaption: "İşaret bayraklarıyla yazılmış PURSER.",
+      watchDemo: "Demoyu izle",
     },
   },
   ru: {
@@ -123,6 +126,7 @@ export const OVER: Record<string, Over> = {
       demoBoxBody: "Семь настоящих записей, сделанных агентом в Solana devnet по живым ценам CoinGecko.",
       template: "Макет основан на шаблоне Editorial от HTML5 UP",
       hoistCaption: "Слово PURSER, набранное сигнальными флагами.",
+      watchDemo: "Смотреть демонстрацию",
     },
   },
   zh: {
@@ -157,6 +161,7 @@ export const OVER: Record<string, Over> = {
       demoBoxBody: "代理在 Solana devnet 上按实时 CoinGecko 价格写下的七条真实记录。",
       template: "版式改编自 HTML5 UP 的 Editorial 模板",
       hoistCaption: "用信号旗拼出的 PURSER。",
+      watchDemo: "观看演示",
     },
   },
   ar: {
@@ -191,6 +196,7 @@ export const OVER: Record<string, Over> = {
       demoBoxBody: "سبعة قيود حقيقية سجلها الوكيل على Solana devnet بأسعار CoinGecko الحية.",
       template: "التخطيط مقتبس من قالب Editorial من HTML5 UP",
       hoistCaption: "كلمة PURSER مكتوبة بأعلام الإشارة.",
+      watchDemo: "شاهد العرض",
     },
   },
   fr: {
@@ -225,6 +231,7 @@ export const OVER: Record<string, Over> = {
       demoBoxBody: "Sept entrées réelles faites par l'agent sur Solana devnet avec des prix CoinGecko en direct.",
       template: "Mise en page adaptée du modèle Editorial de HTML5 UP",
       hoistCaption: "PURSER, épelé en pavillons de signalisation.",
+      watchDemo: "Voir la démonstration",
     },
   },
   es: {
@@ -259,6 +266,7 @@ export const OVER: Record<string, Over> = {
       demoBoxBody: "Siete entradas reales hechas por el agente en Solana devnet con precios en vivo de CoinGecko.",
       template: "Diseño adaptado de la plantilla Editorial de HTML5 UP",
       hoistCaption: "PURSER, deletreado con banderas de señales.",
+      watchDemo: "Ver la demostración",
     },
   },
   az: {
@@ -293,6 +301,7 @@ export const OVER: Record<string, Over> = {
       demoBoxBody: "Agentin Solana devnet üzərində canlı CoinGecko qiymətləri ilə yaratdığı yeddi real qeyd.",
       template: "Tərtibat HTML5 UP Editorial şablonundan uyğunlaşdırılıb",
       hoistCaption: "Siqnal bayraqları ilə yazılmış PURSER.",
+      watchDemo: "Demonu izlə",
     },
   },
 };
